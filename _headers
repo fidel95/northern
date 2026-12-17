@@ -43,3 +43,22 @@
 
 /js/visualizer/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+# Photos, logos, icons and the two fonts. Without a rule Cloudflare sends
+# "max-age=0, must-revalidate", so a phone asks again about every one of
+# them on every page it opens. These files change rarely and never need to
+# match a particular version of a page, so a day's cache (then a quiet
+# background check for up to 30 days) is safe. If a photo is ever replaced
+# under the SAME file name, returning visitors may see the old one for up to
+# a day; give the new file a new name to show it at once.
+#
+# CSS and the shared JS are deliberately left out: they do need to match the
+# HTML of the same deploy, and they are not fingerprinted.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+
+/design-system/fonts/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+
+/design-system/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
