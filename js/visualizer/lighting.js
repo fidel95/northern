@@ -12,7 +12,7 @@
 // pixel's final color. Direct lights don't have that failure mode, so this
 // trades a bit of subtle sky-tinted reflection quality for something that
 // actually renders on the hardware real customers show up with. A
-// photographed HDRI stays available as an upgrade path (RGBELoader is
+// photographed HDRI stays available as an upgrade path (HDRLoader is
 // wired up below) for whenever that trade is worth revisiting.
 
 import * as THREE from 'three';
@@ -74,7 +74,10 @@ export function createLighting(renderer, scene, { shadows = true, shadowMapSize 
   // extra depth-only render pass every frame) — low-tier devices skip them
   // entirely via performance.js's tiering rather than just shrinking the map.
   renderer.shadowMap.enabled = shadows;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // PCFShadowMap: three.js retired PCFSoftShadowMap and was already
+  // swapping it for this one (with a console warning), so naming it directly
+  // looks identical and keeps the console clean.
+  renderer.shadowMap.type = THREE.PCFShadowMap;
 
   // Slightly higher than before now that there's no environment map adding
   // its own ambient contribution on top. Trimmed a touch further (0.65 ->
@@ -102,7 +105,7 @@ export function createLighting(renderer, scene, { shadows = true, shadowMapSize 
   sunLight.position.copy(sunDir).multiplyScalar(40);
   sunLight.target.position.set(0, 1, 0);
   sunLight.castShadow = shadows;
-  // 1024 (or performance.js's smaller tiers) rather than 2048 — PCFSoftShadowMap
+  // 1024 (or performance.js's smaller tiers) rather than 2048 — PCF filtering
   // already softens the edges, and a smaller shadow map matters more on phone
   // GPUs than the extra crispness does at this scene scale.
   sunLight.shadow.mapSize.set(shadowMapSize, shadowMapSize);
@@ -221,14 +224,16 @@ export async function loadHDRIEnvironment(renderer, url, log = () => {}) {
   let pmrem = null;
   let envRT = null;
   try {
-    const { RGBELoader } = await import('three/addons/loaders/RGBELoader.js');
-    hdr = await new RGBELoader().loadAsync(url);
+    // HDRLoader is the current name for what was RGBELoader (the old name
+    // still works but logs a deprecation warning).
+    const { HDRLoader } = await import('three/addons/loaders/HDRLoader.js');
+    hdr = await new HDRLoader().loadAsync(url);
 
     // Check the decoded source before handing it to the GPU, so a truncated
     // or malformed download is caught here rather than as a black house.
     const data = hdr.image && hdr.image.data;
     if (!data || !data.length) throw new Error('HDR decoded to no pixel data');
-    // RGBELoader hands back RGBA; the alpha channel is a constant 1 and would
+    // HDRLoader hands back RGBA; the alpha channel is a constant 1 and would
     // drag any statistic computed over it toward that value, so sample whole
     // texels and keep only the colour components.
     const texels = data.length / 4;

@@ -13,6 +13,9 @@
     if (!toggle) return;
     var group = toggle.parentNode;
     var menu = document.getElementById(toggle.getAttribute('aria-controls'));
+    // A button whose menu is missing would throw on the first click and stop
+    // the rest of this file from running, so leave it alone instead.
+    if (!menu) return;
     var hoverTimer = null;
 
     function setOpen(open) {
@@ -58,6 +61,7 @@
     var burger = document.querySelector('.site-head__burger');
     if (!burger) return;
     var drawer = document.getElementById(burger.getAttribute('aria-controls'));
+    if (!drawer) return;
 
     function setOpen(open) {
       drawer.hidden = !open;
@@ -68,7 +72,11 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !drawer.hidden) { setOpen(false); burger.focus(); }
     });
-    desktop.addEventListener('change', function (e) { if (e.matches) setOpen(false); });
+    // Close the drawer if the window grows to desktop width. Safari before
+    // version 14 only knows the older addListener name for this.
+    function onWiden(e) { if (e.matches) setOpen(false); }
+    if (desktop.addEventListener) desktop.addEventListener('change', onWiden);
+    else if (desktop.addListener) desktop.addListener(onWiden);
   })();
 
   /* ---------- Before / after comparison ---------- */
@@ -144,11 +152,20 @@
     var fromUrl = new URLSearchParams(window.location.search).get('service');
     if (fromUrl) tick(fromUrl);
 
-    form.addEventListener('submit', function () {
-      if (!desc) return;
+    // Matches the label this script puts at the top of the description, so a
+    // second send doesn't stack a second copy. The label is escaped first, in
+    // case a page's data-source ever contains a character like ( or + that
+    // means something special inside a regular expression.
+    var escaped = TAG.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var previous = new RegExp('^' + escaped + '\\n(Projects: .*\\n)?\\n?');
+
+    form.addEventListener('submit', function (e) {
+      // js/leadform.js stops the send when "I'm not a robot" isn't ticked;
+      // leave the description untouched in that case.
+      if (e.defaultPrevented || !desc) return;
       // Strip what an earlier submit added, in case someone comes back to
       // the page and sends it again.
-      var typed = desc.value.replace(new RegExp('^' + TAG + '\\n(Projects: .*\\n)?\\n?'), '').trim();
+      var typed = desc.value.replace(previous, '').trim();
       var picked = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
       var head = TAG + '\n' + (picked.length ? 'Projects: ' + picked.join(', ') + '\n' : '');
       desc.value = head + (typed ? '\n' + typed : '');
