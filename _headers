@@ -23,7 +23,7 @@
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Cross-Origin-Opener-Policy: same-origin
-  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), interest-cohort=()
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
 
 # Staff tools. Kept out of search here rather than with a robots.txt Disallow,
 # which would advertise the path and stop crawlers from ever seeing this header.
