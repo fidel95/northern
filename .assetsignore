@@ -29,9 +29,6 @@ tools
 # Client contracts are internal documents, never published.
 contracts
 
-# Worker source (runs server-side, never served as a static file).
-worker
-
 # Local secrets for `wrangler dev`. Git already ignores this file, but a
 # deploy run from this folder would otherwise publish it as a web page.
 .dev.vars
