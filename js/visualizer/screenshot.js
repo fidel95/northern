@@ -25,12 +25,12 @@ export function captureSnapshot(sourceCanvas, { brand = 'NORTHERN PINES', tag = 
   const baseY = out.height - out.height * 0.035;
 
   ctx.textBaseline = 'bottom';
-  ctx.fillStyle = token('--lichen-text', '#d4d77e');
-  ctx.font = `600 ${Math.round(fontSize * 0.55)}px Inter, system-ui, sans-serif`;
+  ctx.fillStyle = '#f0b27c';
+  ctx.font = `600 ${Math.round(fontSize * 0.55)}px 'Host Grotesk', Arial, sans-serif`;
   ctx.fillText(tag, out.width * 0.028, baseY - fontSize - 4);
 
   ctx.fillStyle = token('--on-pine', '#fcf9ef');
-  ctx.font = `600 ${fontSize}px Cinzel, Georgia, serif`;
+  ctx.font = `600 ${fontSize}px 'Host Grotesk', Arial, sans-serif`;
   ctx.fillText(brand, out.width * 0.028, baseY);
 
   return out;

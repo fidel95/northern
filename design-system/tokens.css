@@ -1,53 +1,63 @@
-/* Northern Pines tokens. Dark (Forest) is default; set data-theme="light" for Fog. */
-@font-face { font-family: 'Cinzel'; src: url('fonts/Cinzel-Variable.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: 'Inter'; src: url('fonts/Inter-Variable.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
-:root, [data-theme="dark"] {
-  --surface-000: #141a17;
-  --surface-100: #1b231e;
-  --surface-200: #232c26;
-  --surface-300: #2e3830;
-  --ink: #fcf9ef;
-  --ink-muted: #b3b6af;
-  --line: #3f483e;
-  --line-strong: #7f857a;
-  --pine: #232c26;
-  --on-pine: #fcf9ef;
-  --mist: #a8aba3;
-  --lichen: #c9cc6b;
-  --on-lichen: #1b231e;
-  --lichen-text: #d4d77e;
-  --focus-ring: var(--lichen-text);
-  --scrim-photo: rgba(16, 21, 18, 0.64);
-  --glass: rgba(35, 44, 38, 0.38);
+/* Northern Pines tokens. Every page reads its colours, type, spacing and
+   corners from here and nowhere else.
+
+   Light is the default. data-theme="dark" is for bands that sit on the ink
+   green or on the dusk sky; everything inside such a band switches with it,
+   so a white form card on the dusk band goes back to data-theme="light". */
+@font-face { font-family: 'Host Grotesk'; src: url('fonts/HostGrotesk-Variable.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+/* Arial, resized to Host Grotesk's proportions, so text doesn't jump when
+   the real font arrives. */
+@font-face { font-family: 'Host Fallback'; src: local('Arial'); size-adjust: 101%; ascent-override: 97%; descent-override: 25%; line-gap-override: 0%; }
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --surface-000: #d9dcd5;  /* sage: page heroes and every other section */
+  --surface-100: #ffffff;  /* the page */
+  --surface-200: #f3f5f1;  /* panels on the page */
+  --surface-300: #e6e9e2;  /* inputs' hover, chosen options */
+  --ink: #13201a;
+  --ink-muted: #46524b;
+  --line: #c5cbc2;
+  --line-strong: #68736c;
+  --accent: #13201a;       /* the main button */
+  --accent-hover: #2c5542;
+  --on-accent: #ffffff;
+  --accent-text: #1d5540;  /* links and prices */
+  --focus-ring: #0b63ce;
+  --status-success: #2b6f8a;
+  --status-warning: #7a5c00;
+  --status-danger: #a8391c;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-000: #0d1712;
+  --surface-100: #13201a;
+  --surface-200: #1c2c24;
+  --surface-300: #294034;
+  --ink: #ffffff;
+  --ink-muted: #c3cec7;
+  --line: #ffffff40;
+  --line-strong: #8fa096;
+  --accent: #dd8f4c;       /* oak, the front door of the model house */
+  --accent-hover: #f0a868;
+  --on-accent: #13201a;
+  --accent-text: #f0b27c;
+  --focus-ring: #ffffff;
   --status-success: #8ec5d6;
   --status-warning: #e3c25a;
-  --status-danger: #f09a6b;
-  --shadow-lift: 0 12px 32px rgba(0, 0, 0, 0.35);
-}
-[data-theme="light"] {
-  --surface-000: #e9ece6;
-  --surface-100: #f2f3ef;
-  --surface-200: #fbfbf8;
-  --surface-300: #e1e5dd;
-  --ink: #1b231e;
-  --ink-muted: #4e5446;
-  --line: #d0d4cb;
-  --line-strong: #6c7060;
-  --pine: #232c26;
-  --on-pine: #fcf9ef;
-  --mist: #c2c3be;
-  --lichen: #5a5e16;
-  --on-lichen: #fcf9ef;
-  --lichen-text: #545813;
-  --focus-ring: var(--lichen-text);
-  --scrim-photo: rgba(16, 21, 18, 0.64);
-  --glass: rgba(35, 44, 38, 0.38);
-  --status-success: #2b5f73;
-  --status-warning: #7a5c00;
-  --status-danger: #a8431c;
-  --shadow-lift: 0 12px 32px rgba(27, 35, 30, 0.12);
+  --status-danger: #f0a17a;
 }
 :root {
+  /* The same in both themes. */
+  --pine: #13201a;
+  --on-pine: #ffffff;
+  --oak: #dd8f4c;
+  --mist: #d9dcd5;
+  --dusk: linear-gradient(#233457, #33466c 45%, #1d2a48 80%, #131d33);
+  --dusk-floor: #131d33;
+  --scrim-photo: rgba(10, 19, 15, 0.64);
+  --glass: rgba(255, 255, 255, 0.14);
+  --shadow-lift: 0 14px 40px rgba(19, 32, 26, 0.18);
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -57,20 +67,25 @@
   --space-12: 48px;
   --space-16: 64px;
   --space-24: 96px;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-full: 999px;
-  --blur-fog: 14px;
-  --font-display: Cinzel, "Trajan Pro", Georgia, serif;
-  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: max(20px, 3.4vw);        /* page side margin */
+  --section: clamp(64px, 8vw, 128px); /* space above and below a section */
+
+  --radius-sm: 10px;   /* inputs, small tags */
+  --radius-md: 14px;   /* option buttons, notices */
+  --radius-lg: 22px;   /* forms, tool panels */
+  --radius-full: 999px; /* buttons, chips */
+
+  --font-sans: "Host Grotesk", "Host Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --type-1: clamp(42px, 5.6vw, 92px);
+  --type-2: clamp(36px, 4.6vw, 74px);
+  --type-3: clamp(27px, 2.7vw, 40px);
+  --tight: -0.042em;   /* letter-spacing for type-1 and type-2 */
 }
-.display-xl { font-family: var(--font-display); font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: 0.02em; }
-.display-l { font-family: var(--font-display); font-size: 40px; line-height: 46px; font-weight: 600; letter-spacing: 0.02em; }
-.heading { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: 0.01em; }
-.title { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; }
-.body-l { font-family: var(--font-sans); font-size: 18px; line-height: 28px; font-weight: 400; }
-.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
-.small { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
-.button { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0.01em; }
-.eyebrow { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.16em; }
+.display-xl { font-size: var(--type-1); line-height: 0.98; font-weight: 600; letter-spacing: var(--tight); text-wrap: balance; }
+.display-l { font-size: var(--type-2); line-height: 0.98; font-weight: 600; letter-spacing: var(--tight); text-wrap: balance; }
+.heading { font-size: var(--type-3); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
+.title { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+.body-l { font-size: 20px; line-height: 1.42; }
+.body { font-size: 17px; line-height: 1.5; }
+.small { font-size: 15px; line-height: 1.45; }

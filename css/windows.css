@@ -1,18 +1,17 @@
 /* Windows page: everything in css/doors.css, plus the sticky row of links
    to each window style. */
 .quicknav {
-  position: sticky; top: 68px; z-index: 50;
-  background: var(--surface-000); border-bottom: 1px solid var(--line);
+  position: sticky; top: 78px; z-index: 50;
+  background: var(--surface-100); border-bottom: 1px solid var(--line);
 }
 .quicknav__inner {
-  width: 100%; max-width: 1248px; margin-inline: auto; padding: 0 var(--space-6);
+  width: 100%; max-width: none; padding: 0 var(--gutter);
   display: flex; gap: var(--space-1) var(--space-6); overflow-x: auto; scrollbar-width: none;
 }
 .quicknav a {
   display: inline-flex; align-items: center; min-height: 48px; white-space: nowrap;
-  font-size: 15px; font-weight: 500; color: var(--ink-muted); text-decoration: none;
+  font-size: 17px; font-weight: 500; color: var(--ink); text-decoration: none;
 }
 .quicknav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
-@media (max-width: 640px) { .quicknav__inner { padding-inline: var(--space-4); } }
 /* Land style links below the sticky header and this row, not under them. */
-main:has(.quicknav) :is(.door-card, .product-section, .faq) { scroll-margin-top: 128px; }
+main:has(.quicknav) :is(.door-card, .product-section, .faq) { scroll-margin-top: 140px; }

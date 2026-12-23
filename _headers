@@ -44,7 +44,7 @@
 /js/visualizer/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=604800
 
-# Photos, logos, icons and the two fonts. Without a rule Cloudflare sends
+# Photos, logos, icons and the font. Without a rule Cloudflare sends
 # "max-age=0, must-revalidate", so a phone asks again about every one of
 # them on every page it opens. These files change rarely and never need to
 # match a particular version of a page, so a day's cache (then a quiet

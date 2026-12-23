@@ -370,7 +370,7 @@
     var total = tier.price * state.winQty;
 
     els.cartHead.textContent = 'Your windows';
-    els.cartCount.textContent = state.winQty + (state.winQty === 1 ? ' WINDOW' : ' WINDOWS');
+    els.cartCount.textContent = state.winQty + (state.winQty === 1 ? ' window' : ' windows');
 
     els.cartBody.innerHTML = '';
     var row = document.createElement('div');
@@ -382,7 +382,7 @@
     els.cartBody.appendChild(row);
 
     els.rangeBlock.style.display = '';
-    els.rangeLabel.textContent = 'YOUR TOTAL, INSTALLED';
+    els.rangeLabel.textContent = 'Your total, installed';
     els.rangeText.textContent = money(total);
     els.rangeNote.textContent = 'Final pricing is confirmed after an on-site measurement.';
   }
@@ -497,7 +497,7 @@
     }
 
     var units = state.cart.reduce(function (a, c) { return a + c.qty; }, 0);
-    els.cartCount.textContent = units + (units === 1 ? ' UNIT' : ' UNITS');
+    els.cartCount.textContent = units + (units === 1 ? ' unit' : ' units');
     els.cartBody.innerHTML = '';
     if (!state.cart.length) {
       var empty = document.createElement('p');
