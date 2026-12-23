@@ -29,8 +29,13 @@ a { color: var(--lichen-text); text-underline-offset: 3px; }
   outline-offset: 2px;
 }
 
-/* The header is sticky; land anchored sections below it, not under it. */
-:where(section, [id]) { scroll-margin-top: 84px; }
+/* The header is sticky and, on phones, the call bar is fixed to the bottom.
+   Keep both strips clear whenever the browser scrolls something into view:
+   an anchored section, or whatever the Tab key has just moved to. */
+html { scroll-padding-top: 84px; }
+@media (max-width: 780px) {
+  html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

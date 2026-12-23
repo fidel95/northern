@@ -182,6 +182,7 @@
     rangeLabel: root.querySelector('.est-cart__range-label'),
     rangeText: root.querySelector('.est-cart__range-value'),
     rangeNote: root.querySelector('.est-cart__range-note'),
+    live: root.querySelector('[data-est-live]'),
     desc: document.getElementById('description-estimate')
   };
 
@@ -401,10 +402,42 @@
 
   // --- Shared render ------------------------------------------------------
 
+  // draw() throws the old buttons away and builds new ones, which would drop
+  // keyboard focus back to the top of the page after every press. So render()
+  // notes which button had focus, redraws, then focuses the one that took its
+  // place, and tells screen readers what the new price is.
   function render() {
+    var active = document.activeElement;
+    var box = [els.groups, els.cartBody].filter(function (b) { return b.contains(active); })[0];
+    var index = box ? Array.prototype.indexOf.call(box.querySelectorAll('button'), active) : -1;
+
+    draw();
+
+    if (index > -1) {
+      var buttons = box.querySelectorAll('button');
+      // Removing the last cart line leaves no button there; use the heading.
+      (buttons[Math.min(index, buttons.length - 1)] || els.cartHead).focus();
+    }
+    announce();
+  }
+
+  // Speaks through the hidden role="status" line. Says nothing on page load,
+  // because nothing has changed yet.
+  var lastSpoken = null;
+  function announce() {
+    if (!els.live) return;
+    var text = state.tab === 'windows'
+      ? els.cartCount.textContent.toLowerCase() + ', ' + find(WINDOW_TIERS, state.win.tier).name + ' tier, total ' + els.rangeText.textContent
+      : els.unitLabel.textContent + ': ' + els.unitPrice.textContent + '. Quantity ' + state.qty + '. '
+        + (state.cart.length ? 'Your project: ' + els.cartCount.textContent.toLowerCase() + ', ' + els.rangeText.textContent : 'Nothing added yet');
+    if (lastSpoken !== null && text !== lastSpoken) els.live.textContent = text;
+    lastSpoken = text;
+  }
+
+  function draw() {
     els.tabs.querySelectorAll('.est-tab').forEach(function (btn) {
       var on = btn.getAttribute('data-tab') === state.tab;
-      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
     els.groups.innerHTML = '';
@@ -416,7 +449,7 @@
       els.note.style.display = 'none';
       renderWindowsAside();
       updateDescriptionForWindows();
-      // This branch returns before the saveState() that ends render(), so it
+      // This branch returns before the saveState() that ends draw(), so it
       // has to persist on its own. Without this the tier and the window count
       // never reach localStorage, and state.tab keeps whatever a door tab last
       // wrote — so a trip to the visualizer and back lands on Entry Doors.
@@ -463,7 +496,8 @@
       els.note.textContent = qs.name + ' doors are priced by the width of the opening rather than by the unit, and they start around ' + money(qs.from) + ' installed. Send the form below and we will measure yours and quote it properly.';
     }
 
-    els.cartCount.textContent = state.cart.reduce(function (a, c) { return a + c.qty; }, 0) + ' UNITS';
+    var units = state.cart.reduce(function (a, c) { return a + c.qty; }, 0);
+    els.cartCount.textContent = units + (units === 1 ? ' UNIT' : ' UNITS');
     els.cartBody.innerHTML = '';
     if (!state.cart.length) {
       var empty = document.createElement('p');
@@ -500,6 +534,7 @@
         removeBtn.type = 'button';
         removeBtn.className = 'est-cart__remove';
         removeBtn.textContent = 'REMOVE';
+        removeBtn.setAttribute('aria-label', 'Remove ' + c.qty + '\u00d7 ' + c.title);
         right.appendChild(sub);
         right.appendChild(removeBtn);
 

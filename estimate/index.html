@@ -158,13 +158,14 @@
 </noscript>
 
 <div class="estimate-stage" data-estimate>
+  <p class="sr-only" role="status" data-est-live></p>
   <div class="estimate-grid">
 
     <div>
-      <div role="tablist" aria-label="Product type" class="est-tabs">
-        <button type="button" role="tab" class="est-tab" data-tab="windows" aria-selected="true">Windows</button>
-        <button type="button" role="tab" class="est-tab" data-tab="patio" aria-selected="false">Patio doors</button>
-        <button type="button" role="tab" class="est-tab" data-tab="entry" aria-selected="false">Entry doors</button>
+      <div role="group" aria-label="Product type" class="est-tabs">
+        <button type="button" class="est-tab" data-tab="windows" aria-pressed="true">Windows</button>
+        <button type="button" class="est-tab" data-tab="patio" aria-pressed="false">Patio doors</button>
+        <button type="button" class="est-tab" data-tab="entry" aria-pressed="false">Entry doors</button>
       </div>
 
       <div class="est-groups"></div>
@@ -190,7 +191,7 @@
 
     <aside class="est-cart">
       <div class="est-cart__head">
-        <h2>Your project</h2>
+        <h2 tabindex="-1">Your project</h2>
         <span class="est-cart__count">0 UNITS</span>
       </div>
       <div class="est-cart__body"></div>
@@ -319,7 +320,7 @@
       <ul role="list">
         <li><a href="/terms/">Terms</a></li>
         <li><a href="/privacy-policy/">Privacy</a></li>
-        <li><a href="/contact/">Accessibility</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
       </ul>
     </div>
   </div>
