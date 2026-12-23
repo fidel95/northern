@@ -376,6 +376,7 @@ function init() {
       downloadCanvas(captureSnapshot(source), 'northern-pines-visualizer.png');
     },
     onResetView: () => rig.resetView(),
+    onMove: (move) => rig.nudge(move),
     onResetConfig: () => {
       state.reset();
       if (materialController) materialController.apply(state.selections);

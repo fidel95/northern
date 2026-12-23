@@ -63,6 +63,11 @@
       drawer.hidden = !open;
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
+    // Tabbing past the last link closes the menu, so focus never lands on
+    // the page hidden behind it.
+    burger.closest('.site-head').addEventListener('focusout', function (e) {
+      if (!drawer.hidden && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+    });
     burger.addEventListener('click', function () { setOpen(drawer.hidden); });
     drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
     document.addEventListener('keydown', function (e) {

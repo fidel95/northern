@@ -42,7 +42,7 @@ function changedCategories(selections) {
 
 export function createUI(root, {
   state, onSelect, onHouseChange, onMode, onSnapshot, onResetView, onResetConfig, onPickFile, onUndo,
-  onCompareToggle, onComparePos, onPhotoZone,
+  onCompareToggle, onComparePos, onPhotoZone, onMove,
 }) {
   const refs = {
     modeTabs: root.querySelectorAll('[data-viz3d-modetab]'),
@@ -101,7 +101,9 @@ export function createUI(root, {
   function setComparePos(fraction, { silent } = {}) {
     compareFraction = Math.min(0.94, Math.max(0.06, fraction));
     refs.compareHandle.style.left = `${compareFraction * 100}%`;
-    refs.compareHandle.setAttribute('aria-valuenow', String(Math.round(compareFraction * 100)));
+    const before = Math.round(compareFraction * 100);
+    refs.compareHandle.setAttribute('aria-valuenow', String(before));
+    refs.compareHandle.setAttribute('aria-valuetext', `${before}% current home, ${100 - before}% new look`);
     if (!silent) onComparePos(compareFraction);
   }
 
@@ -138,7 +140,16 @@ export function createUI(root, {
     else if (e.key === 'ArrowRight') { setComparePos(compareFraction + 0.05); e.preventDefault(); }
   });
 
+  // The labels jump the split to one side, for anyone who can't drag it.
+  root.querySelectorAll('[data-viz3d-compareto]').forEach((b) => {
+    b.addEventListener('click', () => setComparePos(Number(b.getAttribute('data-viz3d-compareto'))));
+  });
+
   function setPresentation(on) {
+    // The button that was pressed is about to be hidden, so hand keyboard
+    // focus to its opposite number.
+    const active = document.activeElement;
+    const moveFocus = active === refs.presentToggle || document.body.classList.contains('viz-present');
     document.body.classList.toggle('viz-present', on);
     if (refs.presentExit) refs.presentExit.hidden = !on;
     if (refs.presentToggle) refs.presentToggle.textContent = on ? 'Exit presentation mode' : 'Presentation mode';
@@ -146,12 +157,16 @@ export function createUI(root, {
     // presenting, and one copied after leaving does not.
     syncUrl(state.snapshot());
     renderAll();
+    const target = on ? refs.presentExit : refs.presentToggle;
+    if (moveFocus && target) target.focus();
   }
 
   if (refs.presentToggle) refs.presentToggle.addEventListener('click', () => setPresentation(!document.body.classList.contains('viz-present')));
   if (refs.presentExit) refs.presentExit.addEventListener('click', () => setPresentation(false));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.body.classList.contains('viz-present')) setPresentation(false);
+    if (e.key !== 'Escape') return;
+    if (sheetOpen && isNarrow()) setSheet(false);
+    else if (document.body.classList.contains('viz-present')) setPresentation(false);
   });
 
   function makeOptionButton(groupKey, option, kind, active) {
@@ -221,8 +236,7 @@ export function createUI(root, {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'viz-home-btn';
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', house.id === state.get('house') ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', house.id === state.get('house') ? 'true' : 'false');
       btn.textContent = house.name;
       btn.addEventListener('click', () => onHouseChange(house.id));
       refs.homes.appendChild(btn);
@@ -293,12 +307,32 @@ export function createUI(root, {
         : '');
   }
 
+  // draw() rebuilds the house, category and option buttons from scratch,
+  // which would drop keyboard focus to the top of the page on every choice.
+  // Remember which button had it and focus its replacement.
   function renderAll() {
-    refs.modeTabs.forEach((tab) => tab.setAttribute('aria-selected', tab.getAttribute('data-viz3d-modetab') === state.mode ? 'true' : 'false'));
+    const active = document.activeElement;
+    const box = [refs.homes, refs.categoryList, refs.controls].find((b) => b.contains(active));
+    const index = box ? [...box.querySelectorAll('button')].indexOf(active) : -1;
+    draw();
+    if (index > -1) box.querySelectorAll('button')[index]?.focus({ preventScroll: true });
+  }
+
+  // The phone's slide-up panel. Focus goes in with it and comes back out.
+  function setSheet(open) {
+    sheetOpen = open;
+    renderAll();
+    (open ? refs.panelClose : refs.sheetTrigger).focus({ preventScroll: true });
+  }
+
+  function draw() {
+    refs.modeTabs.forEach((tab) => tab.setAttribute('aria-pressed', tab.getAttribute('data-viz3d-modetab') === state.mode ? 'true' : 'false'));
     refs.homes.style.display = state.mode === '3d' ? '' : 'none';
     refs.uploadPanel.classList.toggle('is-active', state.mode === 'photo');
     if (refs.canvas3d) refs.canvas3d.hidden = state.mode !== '3d';
     if (refs.photoCanvas) refs.photoCanvas.hidden = state.mode !== 'photo';
+    // A photo can't be turned or zoomed.
+    root.querySelector('[data-viz3d-movegroup]').hidden = state.mode !== '3d';
 
     // Before/After only makes sense against the live 3D model, not the
     // hand-traced photo overlay — drop out of compare rather than leave a
@@ -328,8 +362,9 @@ export function createUI(root, {
   }
 
   refs.modeTabs.forEach((tab) => tab.addEventListener('click', () => onMode(tab.getAttribute('data-viz3d-modetab'))));
-  refs.panelClose.addEventListener('click', () => { sheetOpen = false; renderAll(); });
-  refs.sheetTrigger.addEventListener('click', () => { sheetOpen = true; renderAll(); });
+  refs.panelClose.addEventListener('click', () => setSheet(false));
+  refs.sheetTrigger.addEventListener('click', () => setSheet(true));
+  root.querySelectorAll('[data-viz3d-move]').forEach((b) => b.addEventListener('click', () => onMove(b.getAttribute('data-viz3d-move'))));
   refs.resetConfigBtn.addEventListener('click', () => onResetConfig());
   refs.resetViewBtn.addEventListener('click', () => onResetView());
   refs.snapshotBtn.addEventListener('click', () => onSnapshot());
@@ -341,8 +376,7 @@ export function createUI(root, {
   refs.undoBtn.addEventListener('click', () => onUndo());
   window.matchMedia('(max-width: 900px)').addEventListener('change', renderAll);
 
-  state.subscribe((type) => {
-    if (type === 'panel') renderControls();
+  state.subscribe(() => {
     renderAll();
   });
 

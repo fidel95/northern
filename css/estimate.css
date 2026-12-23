@@ -22,7 +22,7 @@
   transition: background-color 160ms ease-out, color 160ms ease-out;
 }
 .est-tab:hover { color: var(--ink); }
-.est-tab[aria-selected="true"] { background: var(--surface-300); color: var(--ink); }
+.est-tab[aria-pressed="true"] { background: var(--surface-300); color: var(--ink); }
 
 /* ---------- Option groups ---------- */
 .est-group { margin-bottom: var(--space-8); }

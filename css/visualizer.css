@@ -13,7 +13,7 @@
 
 .viz-modetabs { display: flex; gap: var(--space-1); padding: var(--space-1); background: var(--surface-000); border: 1px solid var(--line); border-radius: var(--radius-md); margin-bottom: 16px; flex-wrap: wrap; }
 .viz-modetab { flex: 1 1 160px; min-height: 44px; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font-sans); font-size: 15px; letter-spacing: 0; background: transparent; color: var(--ink-muted); transition: background-color 160ms ease-out, color 160ms ease-out;  font-weight: 600; }
-.viz-modetab[aria-selected="true"] { background: var(--surface-300); color: var(--ink); border-color: var(--ink); }
+.viz-modetab[aria-pressed="true"] { background: var(--surface-300); color: var(--ink); border-color: var(--ink); }
 
 /* ---- Before / After compare toggle + draggable split overlay ---- */
 .viz-compare-toggle {
@@ -88,8 +88,8 @@
   transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
  font-weight: 600; }
 .viz-home-btn:hover { border-color: var(--ink); background: var(--surface-300); }
-.viz-home-btn[aria-selected="true"] { background: var(--surface-300); color: var(--ink); border-color: var(--ink); }
-.viz-home-btn[aria-selected="true"]:hover { background: var(--surface-300); border-color: var(--ink); }
+.viz-home-btn[aria-pressed="true"] { background: var(--surface-300); color: var(--ink); border-color: var(--ink); }
+.viz-home-btn[aria-pressed="true"]:hover { background: var(--surface-300); border-color: var(--ink); }
 
 .viz-canvas-wrap {
   border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
@@ -361,3 +361,34 @@ body.viz-present .viz-light { display: none; }
   .viz-light__long { display: none; }
   .viz-light__short { display: inline; }
 }
+
+/* ---- Turn / zoom buttons: the same moves as dragging and pinching, for
+   anyone using a keyboard, a switch or one finger ---- */
+.viz3d-hud { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.viz3d-hud__move { display: flex; gap: 4px; }
+.viz3d-hud__move .viz3d-hud-btn { width: 44px; min-height: 44px; padding: 0; font-size: 18px; }
+/* On phones: Reset in the top corner, these in the bottom one, house between. */
+@media (max-width: 900px) { .viz3d-hud { bottom: 12px; flex-flow: column nowrap; justify-content: space-between; align-items: flex-end; } }
+
+/* The compare labels are buttons: press one to see the whole of that side. */
+button.viz-compare__label { min-height: 28px; border: 1px solid var(--lichen); cursor: pointer; pointer-events: auto; }
+button.viz-compare__label:focus-visible,
+.viz-compare__handle:focus-visible .viz-compare__grip,
+.viz3d-photo-canvas:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.viz3d-photo-canvas:focus-visible { outline-offset: -4px; }
+
+/* Below 900px the Customize button sits above the call bar; keep the control
+   the Tab key lands on clear of both. */
+@media (max-width: 900px) { html { scroll-padding-bottom: calc(150px + env(safe-area-inset-bottom)); } }
+
+/* On phones the time-of-day and reset buttons take the top row. */
+@media (max-width: 900px) { body:not(.viz-present) .viz-compare__label { top: 64px; } }
+
+/* Above the compare handle, which would otherwise cover these when the split
+   is pushed to the edge. Only the buttons take taps, not the gaps. */
+.viz3d-hud { z-index: 19; pointer-events: none; }
+.viz3d-hud-btn { pointer-events: auto; }
+/* Room to scroll the footer links clear of the Customize button. */
+@media (max-width: 900px) { body:not(.viz-present) { padding-bottom: calc(136px + env(safe-area-inset-bottom)); } }
+/* With reduced motion the panel must be there at once, so focus can enter it. */
+@media (prefers-reduced-motion: reduce) { .viz-panel, .viz-panel * { transition: none !important; } }

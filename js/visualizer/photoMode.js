@@ -40,7 +40,11 @@ export class PhotoMode {
     this.windows = [];
     this.zones = { siding: null, roofing: null, trim: null };
 
-    canvas.addEventListener('click', (e) => this._onClick(e));
+    // Where the keyboard crosshair is, or null until an arrow key is used.
+    this.cursor = null;
+
+    canvas.addEventListener('click', (e) => { this.cursor = null; this._mark(this._canvasPoint(e)); });
+    canvas.addEventListener('keydown', (e) => this._onKey(e));
   }
 
   setZone(id) { this.zone = id; this.draw(); }
@@ -115,9 +119,30 @@ export class PhotoMode {
     };
   }
 
-  _onClick(e) {
+  // Arrow keys move a crosshair (hold Shift for fine steps); Enter or Space
+  // marks a corner there, exactly as a tap would.
+  _onKey(e) {
     if (!this.img) return;
-    const pt = this._canvasPoint(e);
+    const step = e.shiftKey ? 2 : 16;
+    const move = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    const mark = e.key === 'Enter' || e.key === ' ';
+    if (!move && !mark) return;
+    e.preventDefault();
+    const at = this.cursor || { x: this.W / 2, y: this.H / 2 };
+    if (move) {
+      this.cursor = {
+        x: Math.min(this.W, Math.max(0, at.x + move[0])),
+        y: Math.min(this.H, Math.max(0, at.y + move[1])),
+      };
+      this.draw();
+    } else {
+      this.cursor = at;
+      this._mark(at);
+    }
+  }
+
+  _mark(pt) {
+    if (!this.img) return;
     const next = this.tracing.concat([pt]);
     if (next.length === 4) {
       if (this.zone === 'windows') {
@@ -253,6 +278,18 @@ export class PhotoMode {
       this.tracing.forEach((p) => {
         ctx.fillStyle = '#fcf9ef';
         ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    if (this.cursor) {
+      const { x, y } = this.cursor;
+      // Dark under light, so it shows on any photo.
+      [['#141a17', 6], ['#fcf9ef', 2]].forEach(([color, width]) => {
+        ctx.strokeStyle = color; ctx.lineWidth = width;
+        ctx.beginPath();
+        ctx.moveTo(x - 16, y); ctx.lineTo(x + 16, y);
+        ctx.moveTo(x, y - 16); ctx.lineTo(x, y + 16);
+        ctx.stroke();
       });
     }
   }

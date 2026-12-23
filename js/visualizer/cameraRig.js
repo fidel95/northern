@@ -168,11 +168,23 @@ export function createCameraRig(canvas) {
     controls.update();
   }
 
+  // The Turn and Zoom buttons: one step of what dragging or pinching does.
+  // controls.update() applies the same distance limits.
+  function nudge(move) {
+    cancelGlide();
+    const offset = camera.position.clone().sub(controls.target);
+    if (move === 'left') offset.applyAxisAngle(WORLD_UP, -Math.PI / 12);
+    else if (move === 'right') offset.applyAxisAngle(WORLD_UP, Math.PI / 12);
+    else offset.multiplyScalar(move === 'in' ? 0.85 : 1 / 0.85);
+    camera.position.copy(controls.target).add(offset);
+    controls.update();
+  }
+
   function resize(width, height) {
     if (!width || !height) return;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
   }
 
-  return { camera, controls, frameHouse, resetView, resize };
+  return { camera, controls, frameHouse, resetView, nudge, resize };
 }
