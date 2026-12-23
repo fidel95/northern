@@ -17,13 +17,16 @@ const V = '0.185.1';
 const CDN = `https://cdn.jsdelivr.net/npm/three@${V}/`;
 const OUT = '/Users/fidel/Desktop/Claude/js/vendor/three';
 
+// The minified build (it pulls in three.core.min.js) is about half the
+// download of three.module.js + three.core.js and a third of the JavaScript
+// a phone has to parse. The import map in visualizer/index.html names it.
 const ENTRIES = [
-  'build/three.module.js',
+  'build/three.module.min.js',
   'examples/jsm/controls/OrbitControls.js',
   'examples/jsm/loaders/GLTFLoader.js',
   'examples/jsm/loaders/DRACOLoader.js',
   'examples/jsm/loaders/KTX2Loader.js',
-  'examples/jsm/loaders/RGBELoader.js',
+  'examples/jsm/loaders/HDRLoader.js',
   'examples/jsm/objects/Sky.js',
 ];
 

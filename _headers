@@ -18,12 +18,12 @@
 # script, so they are not covered by script-src and need nothing here.
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ik+2WtZqCkTBYZUdUZTlfLdjA82tCYi2NTFJdr5/NBM=' https://www.google.com https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com; img-src 'self' data: blob: https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://static.cloudflareinsights.com https://cloudflareinsights.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src https://www.google.com; form-action 'self' https://webto.salesforce.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-vE4UIOkYjJVZ36bQdJugnpPUrdtYDoQvnr2uEFiWEYk=' https://www.google.com https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com; img-src 'self' data: blob: https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://static.cloudflareinsights.com https://cloudflareinsights.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src https://www.google.com; form-action 'self' https://webto.salesforce.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Cross-Origin-Opener-Policy: same-origin
-  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), interest-cohort=()
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
 
 # Staff tools. Kept out of search here rather than with a robots.txt Disallow,
 # which would advertise the path and stop crawlers from ever seeing this header.
@@ -43,3 +43,22 @@
 
 /js/visualizer/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+# Photos, logos, icons and the two fonts. Without a rule Cloudflare sends
+# "max-age=0, must-revalidate", so a phone asks again about every one of
+# them on every page it opens. These files change rarely and never need to
+# match a particular version of a page, so a day's cache (then a quiet
+# background check for up to 30 days) is safe. If a photo is ever replaced
+# under the SAME file name, returning visitors may see the old one for up to
+# a day; give the new file a new name to show it at once.
+#
+# CSS and the shared JS are deliberately left out: they do need to match the
+# HTML of the same deploy, and they are not fingerprinted.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+
+/design-system/fonts/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+
+/design-system/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
