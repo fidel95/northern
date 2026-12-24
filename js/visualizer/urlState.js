@@ -3,7 +3,7 @@
 // Without this a configuration cannot leave the browser it was built in: the
 // visualizer read one key (`style`) and wrote none, so copying the URL after
 // ten minutes of choosing bronze frames on the craftsman handed someone a
-// default ranch in white. The same gap is why a lead arrives in Salesforce as
+// default ranch in white. The same gap is why a lead arrives in the CRM as
 // prose a rep has to rebuild by hand instead of a link they can open.
 //
 // SECURITY — the rule this file exists to enforce:

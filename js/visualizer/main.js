@@ -422,7 +422,7 @@ function init() {
   if (linked) state.setPanelSection(linked[0]);
 
   // present=1 opens straight into presentation mode, which is what makes the
-  // link in a Salesforce lead useful on a tablet: the rep taps it and the
+  // link in a CRM lead useful on a tablet: the rep taps it and the
   // customer's own house is already fullscreen, with no page chrome to
   // dismiss in front of them. Applied before the first syncUrl so the flag
   // survives into the rewritten address bar.

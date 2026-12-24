@@ -133,7 +133,7 @@
   });
 
   /* ---------- Estimate form ----------
-     Web-to-Lead only keeps fields Salesforce knows, so the services ticked
+     The CRM reads the "Projects:" line to file the job, so the services ticked
      here travel inside the description, ahead of whatever was typed. */
   (function () {
     var form = document.querySelector('.estimate-form');
