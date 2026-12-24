@@ -321,3 +321,6 @@ main:has(> :is(.cta-split, .dusk):last-child) + .site-foot > :first-child { bord
   .site-head:has(.site-drawer:not([hidden])) ~ .mobile-bar { display: none; }
   .site-foot { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 }
+
+/* The form's trap box: off screen for people, still there for simple robots. */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
