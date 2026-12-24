@@ -1,209 +1,126 @@
-/* Home page. Loads after /css/site.css; every value is a design-system
-   token or a mix of two. */
+/* Home page. Loads after css/pages.css, which brings the estimate band.
+   Design-system variables only. */
 
-/* ---------- 1. Hero (design system Hero on the fog-pines photo) ---------- */
-.hero.np-hero {
-  padding: var(--space-24) 0 calc(var(--space-24) + var(--space-12));
-  align-items: stretch;
-  min-height: min(860px, calc(100svh - 68px));
-  justify-content: center;
+/* ---------- 1. The house that opens ----------
+   .stage is tall so there is something to scroll through; .stage__pin stays
+   put meanwhile. Everything about the house (still, canvas, labels) sits in
+   .stage__house, sized here from the pin's own box (cqw / cqh), so
+   js/home.js never has to measure or place anything. */
+.stage { background: var(--surface-000); }
+.stage.is-live { height: 300vh; }
+.stage__pin {
+  position: sticky; top: 78px; height: calc(100vh - 78px); height: calc(100svh - 78px); min-height: 480px;
+  overflow: hidden; container-type: size;
+  background: radial-gradient(90% 80% at 66% 52%, color-mix(in srgb, var(--surface-000) 45%, var(--surface-100)), var(--surface-000) 70%);
 }
-.hero__inner {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
-  gap: var(--space-12); align-items: center;
+.stage__house {
+  --w: min(82cqw, 141.7cqh);
+  position: absolute; width: var(--w); aspect-ratio: 1.3;
+  left: calc(100cqw - var(--w) * 0.955); top: calc(51.5cqh - var(--w) / 2.6);
 }
-.hero__copy { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
-.hero .np-display { font-size: 56px; line-height: 60px; max-width: 14ch; color: var(--on-pine); }
-.hero .np-hero__lede { max-width: 50ch; }
-.hero .np-hero__actions { margin-top: var(--space-2); }
-.hero__call { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); color: var(--on-pine); font-size: 14px; line-height: 20px; }
-.hero__call .np-btn--quiet { padding-left: 0; }
-.hero__call span { opacity: 0.85; }
-.hero__links { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; max-width: 440px; justify-self: end; }
-.hero__links-h { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--on-pine); }
-@media (max-width: 960px) {
-  .hero__inner { grid-template-columns: 1fr; gap: var(--space-8); }
-  /* Six tiles stacked is a long scroll once the hero is one column. */
-  .hero__links { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); max-width: 720px; justify-self: start; }
-  .hero__links-h { grid-column: 1 / -1; }
+.stage__still, .stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage__step {
+  position: absolute; left: var(--gutter); bottom: 9cqh; width: min(39cqw, 640px);
+  opacity: 0; visibility: hidden; transform: translateY(18px);
+  transition: opacity 0.12s, transform 0s 0.12s, visibility 0.12s;
 }
-@media (max-width: 640px) {
-  .hero.np-hero { padding: var(--space-12) 0 calc(var(--space-12) + var(--space-12)); min-height: 0; }
-  .hero .np-display { font-size: 40px; line-height: 46px; }
-  .hero__links .np-tile { padding: var(--space-2) var(--space-3); min-height: 52px; }
-  .hero__links .np-tile__label { text-align: left; }
-  .hero__links .np-tile__arrow { display: none; }
+.stage__step.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s 0.12s, transform 0.35s 0.12s, visibility 0s 0.12s; }
+.stage h1 { font-size: clamp(42px, 5.6vw, 92px); line-height: 0.98; letter-spacing: var(--tight); font-weight: 600; }
+.stage h2 { font-size: clamp(36px, 4.3vw, 72px); line-height: 0.98; letter-spacing: var(--tight); font-weight: 600; }
+.stage__step p { margin: 22px 0 28px; font-size: 20px; line-height: 1.42; max-width: 25em; }
+.part {
+  position: absolute; display: flex; align-items: center; gap: 8px; margin: -20px 0 0 -18px; padding: 9px 15px 9px 11px;
+  border-radius: var(--radius-full); background: var(--surface-100); color: var(--ink); box-shadow: 0 6px 18px rgba(19, 32, 26, 0.18);
+  font-weight: 600; font-size: 16px; line-height: 22px; text-decoration: none;
+  opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s, background-color 0.15s;
 }
-/* The services introduction (js/home-intro.js): the headline's last word
-   moves on its own, and the tile it names lights up. */
-.hero .roll, .hero .roll__word { display: inline-block; }
-.hero__links .np-tile { transition: background-color 160ms ease-out, border-color 160ms ease-out; }
-.hero__links .np-tile.is-lit { background: var(--pine); border-color: var(--lichen-text); }
+.part::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--oak); box-shadow: 0 0 0 2px var(--ink); }
+.part:hover { background: var(--oak); }
+.stage.is-open .part { opacity: 1; visibility: visible; }
 
-/* ---------- 2. Trust band ---------- */
-.trust { background: var(--surface-000); padding-block: var(--space-8) var(--space-12); }
-.trust__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6); }
-.trust__item { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--line); }
-.trust__item .icon { width: 24px; height: 24px; color: var(--ink); }
-.trust__title { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink); margin-bottom: var(--space-1); }
-.trust__item p { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
-@media (max-width: 1024px) { .trust__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 640px) {
-  .trust { padding-block: var(--space-6) var(--space-8); }
-  .trust__list { grid-template-columns: 1fr; gap: 0; }
-  .trust__item { flex-direction: row; gap: var(--space-4); padding-block: var(--space-4); }
-  .trust__item .icon { margin-top: 2px; }
-}
+/* ---------- 2. The six trades ---------- */
+.trades { background: var(--surface-100); color: var(--ink); padding-top: var(--section); }
+.trades__head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 60px; align-items: end; padding: 0 var(--gutter) 44px; }
+.trades__head p { font-size: 19px; color: var(--ink-muted); max-width: 30em; }
+:is(.trades, .colors, .about, .jobs) h2 { font-size: var(--type-2); line-height: 0.98; letter-spacing: var(--tight); font-weight: 600; }
+.trades__list { display: flex; gap: 4px; height: min(70vh, 760px); }
+.trade { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; background: var(--surface-200); transition: flex-grow 0.6s cubic-bezier(0.6, 0, 0.1, 1); }
+.trade.is-open { flex-grow: 5.2; }
+.trade img { position: absolute; left: 50%; top: 0; width: max(100%, min(62vw, 1000px)); max-width: none; height: 100%; object-fit: cover; transform: translateX(-50%); }
+.trade::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(#0a130f00, #0a130fe0); pointer-events: none; }
+.trade__open { position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; background: none; cursor: pointer; }
+.trade__open:focus-visible { outline-offset: -6px; }
+.trade__text { position: absolute; z-index: 2; left: 24px; right: 20px; bottom: 26px; pointer-events: none; }
+.trade h3 { font-weight: 600; font-size: 21px; letter-spacing: -0.02em; line-height: 1; }
+.trade.is-open h3 { font-size: clamp(40px, 4.6vw, 72px); letter-spacing: var(--tight); }
+.trade__more { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+.trade.is-open .trade__more { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: opacity 0.4s 0.3s; }
+.trade__more p { overflow: hidden; width: min(36vw, 480px); font-size: 19px; line-height: 1.4; }
+.trade.is-open .trade__more p { padding: 14px 4px 4px 0; }
+.trade__links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 6px; }
+.trade__links a { pointer-events: auto; color: inherit; font-weight: 600; padding-block: 6px; }
 
-/* ---------- 4. One contractor. Multiple projects. ---------- */
-.one__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-12); align-items: center; }
-.one__copy { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
-.one__copy .checks { margin-block: var(--space-2) var(--space-4); }
-/* The drawing on the dark band: same house as the cards, inverted onto
-   the deepest surface, with each service's part drawn in on hover. */
-.anatomy.house-art {
-  --art-bg: var(--surface-000);
-  --art-ink: var(--mist);
-  --art-line: color-mix(in srgb, var(--art-ink) 55%, var(--art-bg));
-  --art-fill: color-mix(in srgb, var(--art-ink) 7%, var(--art-bg));
-  --art-tree: color-mix(in srgb, var(--art-ink) 9%, var(--art-bg));
-  --art-hl: color-mix(in srgb, var(--lichen-text) 34%, var(--art-bg));
-  --art-hl-line: var(--lichen-text);
-  --art-hl-pipe: var(--lichen-text);
-  position: relative; background: none;
-}
-.anatomy svg {
-  width: 100%; height: auto;
-  /* Let the drawing's ground and treeline fade into the band at the edges
-     instead of stopping in a hard rectangle. Only the mask's alpha matters;
-     --ink is just an opaque token to draw it with. */
-  -webkit-mask-image: linear-gradient(to right, transparent, var(--ink) 8%, var(--ink) 92%, transparent), linear-gradient(to bottom, var(--ink) 80%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, var(--ink) 8%, var(--ink) 92%, transparent), linear-gradient(to bottom, var(--ink) 80%, transparent);
-  mask-composite: intersect;
-}
-.anatomy__tag {
-  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
-  display: inline-flex; align-items: center; gap: var(--space-2);
-  min-height: 32px; padding: 0 var(--space-3);
-  border-radius: var(--radius-full); border: 1px solid var(--line-strong);
-  background: var(--surface-200); color: var(--ink);
-  font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; white-space: nowrap;
-  transition: border-color 160ms ease-out, color 160ms ease-out;
-}
-.anatomy__tag::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: currentColor; }
-.anatomy__tag:hover, .anatomy__tag:focus-visible, .anatomy__tag.is-lit { border-color: var(--lichen-text); color: var(--lichen-text); }
-.anatomy:has([data-part="roof"]:is(:hover, :focus-visible)) { --hl-roof: 1; }
-.anatomy:has([data-part="gutter"]:is(:hover, :focus-visible)) { --hl-gutter: 1; }
-.anatomy:has([data-part="siding"]:is(:hover, :focus-visible)) { --hl-siding: 1; }
-.anatomy:has([data-part="window"]:is(:hover, :focus-visible)) { --hl-window: 1; }
-.anatomy:has([data-part="door"]:is(:hover, :focus-visible)) { --hl-door: 1; }
-.anatomy:has([data-part="concrete"]:is(:hover, :focus-visible)) { --hl-concrete: 1; }
-@media (max-width: 960px) { .one__grid { grid-template-columns: 1fr; } }
-@media (max-width: 560px) {
-  .anatomy__tag { min-height: 28px; padding: 0 var(--space-2); font-size: 12px; line-height: 16px; gap: var(--space-1); }
-}
+/* ---------- 3. Siding colours ---------- */
+.colors { background: var(--wall, #d8d5cb); transition: background-color 0.5s; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); align-items: center; padding-left: var(--gutter); min-height: min(100vh, 900px); }
+.colors__copy { position: relative; z-index: 2; padding: 72px 0; }
+.colors__copy p { margin: 22px 0 30px; font-size: 20px; line-height: 1.42; max-width: 24em; }
+.colors__name { display: block; font-weight: 600; margin-bottom: 12px; }
+.colors__swatches { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+.colors__swatches button { width: 58px; height: 58px; padding: 0; border-radius: 50%; border: 3px solid var(--surface-100); box-shadow: 0 0 0 1.5px var(--ink); cursor: pointer; }
+.colors__swatches [aria-pressed="true"] { box-shadow: 0 0 0 5px var(--ink); }
+.colors__house { position: relative; aspect-ratio: 1.3; width: 118%; margin-left: -13%; }
+.colors__house img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.45s; }
+.colors__house img.is-on { opacity: 1; }
 
-/* ---------- 5. Our work ---------- */
-.work-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-8); }
-.work-tabs [role="tab"][aria-selected="true"] { background: var(--surface-300); border-color: var(--ink); }
-.work-panel + .work-panel { margin-top: var(--space-12); }
-.work-panel__h { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 34px; letter-spacing: 0.01em; margin-bottom: var(--space-6); }
-/* Once the tabs work, each panel is labelled by its tab instead. */
-.has-tabs .work-panel + .work-panel { margin-top: 0; }
-.has-tabs .work-panel__h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.work-panel:focus-visible { outline-offset: 8px; border-radius: var(--radius-lg); }
-.ba-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
-.ba-card { display: flex; flex-direction: column; gap: var(--space-3); }
-.ba-card__cap { display: flex; flex-direction: column; gap: var(--space-1); }
-.work-more { margin-top: var(--space-6); padding-left: 0; }
-.work-empty {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
-  border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
-  background: var(--surface-200);
-}
-.work-empty__art { aspect-ratio: 4 / 3; height: 100%; }
-.work-empty__art svg { width: 100%; height: 100%; }
-.work-empty__copy { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; padding: var(--space-8); }
-.work-empty__copy .np-btn { margin-top: var(--space-2); }
-.work-empty--side { grid-column: span 2; grid-template-columns: 1fr; align-self: stretch; }
-@media (max-width: 1024px) {
-  .ba-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work-empty--side { grid-column: span 1; }
-}
-@media (max-width: 640px) {
-  .ba-grid { grid-template-columns: 1fr; }
-  .work-empty { grid-template-columns: 1fr; }
-  .work-empty__copy { padding: var(--space-6) var(--space-4); }
-  .work-tabs { margin-bottom: var(--space-6); }
-}
+/* ---------- 4. Real jobs ---------- */
+.jobs .section-head p { font-size: 19px; }
+.jobs__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.jobs__big { position: relative; grid-column: span 3; grid-row: span 3; }
+.jobs__big .ba { height: 100%; }
+.jobs__big figcaption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 60px 22px 18px; background: linear-gradient(#0000, #0a130fd9); color: var(--on-pine); font-weight: 500; font-size: 18px; pointer-events: none; }
+.job { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border: 0; padding: 0; background: var(--surface-000); cursor: pointer; }
+.job img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.job__before { opacity: 0; transition: opacity 0.3s; }
+.job[data-before] .job__before { opacity: 1; }
+.job__tag { position: absolute; left: 10px; bottom: 10px; padding: 4px 11px; border-radius: var(--radius-full); background: var(--surface-100); color: var(--ink); font: 600 14px/20px var(--font-sans); }
 
-/* ---------- 6. Process ---------- */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); counter-reset: none; }
-.step { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-6); border-top: 1px solid var(--line-strong); }
-.step__num {
-  font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 46px;
-  color: var(--lichen-text);
-}
-/* The arrow between steps: Consultation → Estimate → Construction → Walkthrough. */
-.step:not(:last-child)::after {
-  content: ""; position: absolute; top: -5px; right: calc(-1 * var(--space-6) - 1px);
-  width: 9px; height: 9px; border-top: 1px solid var(--line-strong); border-right: 1px solid var(--line-strong);
-  transform: rotate(45deg); transform-origin: center;
-}
-.tools { margin-top: var(--space-16); display: flex; flex-direction: column; gap: var(--space-4); }
-.tools__h { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink-muted); }
-.tools__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
-.tool .np-card__body { padding: var(--space-6); }
-.tool .icon { width: 24px; height: 24px; margin-bottom: var(--space-2); color: var(--ink); }
-@media (max-width: 960px) {
-  .steps { grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-6); }
-  .step:not(:last-child)::after { display: none; }
-}
-@media (max-width: 640px) {
-  .steps { grid-template-columns: 1fr; gap: var(--space-6); }
-  .step { display: grid; grid-template-columns: 48px 1fr; gap: var(--space-1) var(--space-4); padding-top: var(--space-4); }
-  .step__num { grid-row: span 2; font-size: 32px; line-height: 36px; }
-  .tools { margin-top: var(--space-12); }
-  .tools__grid { grid-template-columns: 1fr; }
-}
+/* ---------- 5. About and questions ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px clamp(32px, 6vw, 110px); }
+.about > div > p { font-size: 20px; line-height: 1.42; max-width: 32em; margin-top: 22px; }
+.about a { color: inherit; }
+.about details { border-top: 1.5px solid var(--ink); }
+.about details:last-child { border-bottom: 1.5px solid var(--ink); }
+.about summary { list-style: none; display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-weight: 600; font-size: 21px; line-height: 1.3; letter-spacing: -0.015em; cursor: pointer; }
+.about summary::-webkit-details-marker { display: none; }
+.about summary::after { content: "+"; font-weight: 400; font-size: 28px; line-height: 0.9; }
+.about details[open] summary::after { content: "\2013"; }
+.about details p { padding: 0 40px 22px 0; font-size: 18px; }
 
-/* ---------- 7. Why Northern Pines ---------- */
-/* Design system LogoBanner: full width, height auto, nothing on top of it.
-   Below 640px the logo text gets too small to read, so it steps aside. */
-.why__banner img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); }
-.why__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-12); margin-top: var(--space-12); align-items: start; }
-.why__intro { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; position: sticky; top: 100px; }
-.why__intro .np-btn--quiet { padding-left: 0; }
-.reasons { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
-.reason { display: flex; gap: var(--space-4); padding: var(--space-6); background: var(--surface-200); border: 1px solid var(--line); border-radius: var(--radius-lg); }
-.reason .icon { width: 24px; height: 24px; margin-top: 2px; color: var(--ink); }
-.reason .title { margin-bottom: var(--space-1); }
-.reason:last-child { grid-column: 1 / -1; }
-@media (max-width: 960px) {
-  .why__grid { grid-template-columns: 1fr; gap: var(--space-8); }
-  .why__intro { position: static; }
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 900px) {
+  .stage.is-live { height: 240vh; }
+  /* The call bar covers the bottom 68px, so the house stands on top of it. */
+  .stage__house { --w: min(150cqw, (100cqh - 233px) * 1.365); left: calc(48cqw - var(--w) / 2); top: auto; bottom: calc(66px - var(--w) * 0.02); }
+  .stage__step { top: 20px; bottom: auto; width: auto; right: var(--gutter); }
+  .stage__step p { font-size: 17px; margin: 12px 0 18px; line-height: 1.4; }
+  .part { font-size: 14px; line-height: 20px; padding: 6px 11px 6px 8px; margin: -16px 0 0 -14px; }
+  .trades__head, .about, .colors { grid-template-columns: minmax(0, 1fr); }
+  .trades__list { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding: 0 var(--gutter) 40px; scroll-padding: var(--gutter); }
+  .trade, .trade.is-open { flex: none; width: 78vw; height: min(112vw, 620px); scroll-snap-align: start; }
+  .trade__open { display: none; }
+  .trade img { width: 100%; left: 0; transform: none; }
+  .trade h3, .trade.is-open h3 { font-size: 36px; letter-spacing: var(--tight); }
+  .trade__more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  .trade__more p, .trade.is-open .trade__more p { width: auto; padding-top: 10px; font-size: 17px; }
+  .colors { padding: 0; min-height: 0; }
+  .colors__copy { padding: 64px var(--gutter) 0; }
+  .colors__house { width: 128%; margin: 0 0 24px -14%; }
+  .jobs__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .jobs__big { grid-column: 1 / -1; }
+  .jobs__big .ba { height: auto; }
+  .job__tag { left: 6px; bottom: 6px; padding: 2px 9px; }
 }
-@media (max-width: 640px) {
-  .why__banner { display: none; }
-  .why__grid { margin-top: 0; }
-  .reasons { grid-template-columns: 1fr; gap: var(--space-4); }
-  .reason { padding: var(--space-4); }
-}
-
-/* ---------- 8. Estimate band ---------- */
-.cta { padding-block: var(--space-24) calc(var(--space-24) + var(--space-8)); background-position: center 70%; }
-.cta__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-12); align-items: start; }
-.cta__copy { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; padding-top: var(--space-8); color: var(--on-pine); }
-.cta__copy .np-display { color: var(--on-pine); }
-.cta__copy .checks { margin-block: var(--space-2); }
-.cta__copy .checks .icon { color: var(--lichen-text); }
-.cta__call .np-btn--quiet { padding-left: 0; }
-.cta__hours { color: var(--on-pine); opacity: 0.85; }
-@media (max-width: 960px) {
-  .cta__grid { grid-template-columns: 1fr; gap: var(--space-8); }
-  .cta__copy { padding-top: 0; }
-}
-@media (max-width: 640px) {
-  .cta { padding-block: var(--space-12) calc(var(--space-12) + var(--space-8)); }
-}
+/* The call bar already offers the estimate, so the stage gives its room to
+   the house. */
+@media (max-width: 780px) { .stage__step .np-btn { display: none; } }
+@media (min-width: 781px) and (max-width: 900px) { .stage__house { bottom: 0; } }

@@ -14,17 +14,17 @@ Drawn to the 4/3 box .door-card__art reserves. Palette is the site's own.
 import pathlib
 
 W, H = 800, 600
-# Design-system colours (design-system/tokens.css, Forest theme). These
+# Design-system colours (design-system/tokens.css, light theme). These
 # files load through <img>, which can't see the page's CSS variables, so the
-# values are copied here: surface-200, ink, lichen, ink-muted, mist.
-INK, FRAME, ACID, MUTED = '#232c26', '#fcf9ef', '#c9cc6b', '#b3b6af'
-SLAB = '#a8aba3'
+# values are copied here: surface-000, surface-100, a darker oak, ink, and the model house siding.
+INK, FRAME, ACID, MUTED = '#d9dcd5', '#ffffff', '#b4601a', '#13201a'
+SLAB = '#1f4a3b'
 
 DEFS = f'''<defs>
 <marker id="a" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
 <path d="M0 0 L10 5 L0 10 z" fill="{ACID}"/></marker>
 <linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1">
-<stop offset="0" stop-color="#3f483e"/><stop offset="1" stop-color="#1b231e"/></linearGradient>
+<stop offset="0" stop-color="#8fa9b3"/><stop offset="1" stop-color="#5f7d89"/></linearGradient>
 </defs>'''
 
 
@@ -81,8 +81,8 @@ def swing(x, w, hinge_left=True, inset=30):
 
 def cap(text):
     return (f'<text x="{W/2}" y="{H-30}" fill="{MUTED}" text-anchor="middle" '
-            f'font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="600" '
-            f'letter-spacing="3.5">{text}</text>')
+            f'font-family="Helvetica Neue,Arial,sans-serif" font-size="24" font-weight="600" '
+            f'letter-spacing="-0.2">{text}</text>')
 
 
 END = '</svg>'
@@ -99,7 +99,7 @@ def awning():
           f'{LX+LW/2+40} {LY+LH+96} {LX+LW/2-52} {LY+LH+104}" fill="none" '
           f'stroke="{ACID}" stroke-width="5" stroke-dasharray="12 9" '
           f'stroke-linecap="round" marker-end="url(#a)"/>')
-    return s + cap('HINGED TOP &#183; OPENS IN RAIN') + END
+    return s + cap('Hinged top, opens in rain') + END
 
 
 # ------------------------------------------------------------------- doors
@@ -120,7 +120,7 @@ def sliding_patio():
     s += glazed(x + w / 2, DY, w / 2, DH)
     s += arrow(f'M {x+w*0.80} {DY+DH/2} L {x+w*0.56} {DY+DH/2}')
     s += knob(x + w * 0.545, DY + DH * 0.55)
-    return s + cap('ONE PANEL SLIDES') + END
+    return s + cap('One panel slides') + END
 
 
 def french():
@@ -134,7 +134,7 @@ def french():
     s += hinge(x + w - 8, DY + 24, x + w - 8, DY + DH - 24)
     s += swing(x, (w - gap) / 2, hinge_left=True)
     s += swing(x + (w + gap) / 2, (w - gap) / 2, hinge_left=False)
-    return s + cap('BOTH PANELS SWING') + END
+    return s + cap('Both panels swing') + END
 
 
 def multislide():
@@ -146,7 +146,7 @@ def multislide():
         s += glazed(x + i * pw, DY, pw, DH, t=12)
     for i in range(1, n):
         s += arrow(f'M {x+i*pw+pw*0.72} {DY+DH*0.5} L {x+i*pw+pw*0.20} {DY+DH*0.5}')
-    return s + cap('PANELS STACK TO ONE SIDE') + END
+    return s + cap('Panels stack to one side') + END
 
 
 def single_entry():
@@ -158,7 +158,7 @@ def single_entry():
     s += hinge(x + 9, DY + 24, x + 9, DY + DH - 24)
     s += knob(x + w - 30, DY + DH * 0.55)
     s += swing(x, w, hinge_left=True)
-    return s + cap('HINGED ONE SIDE') + END
+    return s + cap('Hinged one side') + END
 
 
 def double_entry():
@@ -172,7 +172,7 @@ def double_entry():
     s += hinge(x + w - 9, DY + 24, x + w - 9, DY + DH - 24)
     s += swing(x, (w - gap) / 2, hinge_left=True)
     s += swing(x + (w + gap) / 2, (w - gap) / 2, hinge_left=False)
-    return s + cap('TWO ACTIVE LEAVES') + END
+    return s + cap('Two active leaves') + END
 
 
 def sidelights():
@@ -187,7 +187,7 @@ def sidelights():
     s += hinge(x + sw + gap + 9, DY + 24, x + sw + gap + 9, DY + DH - 24)
     s += swing(x + sw + gap, dw, hinge_left=True)
     s += knob(x + sw + gap + dw - 30, DY + DH * 0.55)
-    return s + cap('FIXED GLASS EITHER SIDE') + END
+    return s + cap('Fixed glass either side') + END
 
 
 DIAGRAMS = {

@@ -57,6 +57,8 @@ change this too — nothing checks that they agree.
 
 ## `make-treeline.py`
 
+_From the previous design. No page uses its output now._
+
 Writes `assets/brand/pines-far.svg` and `assets/brand/pines-near.svg`, the
 two pine-silhouette strips along section edges (the hero's lower edge, the
 top of the footer).
@@ -71,6 +73,8 @@ section they grow out of. The seed is fixed; change it to get a different
 skyline.
 
 ## `make-house-art.py`
+
+_From the previous design. No page uses its output now._
 
 Draws the line-art house that stands in for job photos on the home page's
 service cards (roofing, gutters, siding, doors, concrete — everything we

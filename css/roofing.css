@@ -10,23 +10,23 @@
 .roof-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-6); }
 .roof-card {
   display: flex; flex-direction: column; overflow: hidden;
-  background: var(--surface-200); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--surface-100);
 }
 .roof-card__body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-6) var(--space-6); flex: 1; }
 .roof-card__name { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; color: var(--ink); }
-.roof-card__copy { font-size: 16px; line-height: 24px; color: var(--ink-muted); text-wrap: pretty; }
+.roof-card__copy { font-size: 17px; line-height: 1.5; color: var(--ink-muted); text-wrap: pretty; }
 .roof-card__water { display: flex; gap: var(--space-2); align-items: baseline; margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--line); font-size: 15px; line-height: 22px; color: var(--ink); }
 .roof-card__drop { flex: none; width: 8px; height: 8px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg) translateY(-1px); background: var(--status-success); }
 
 /* ---------- The drawing ---------- */
-.roof-art { position: relative; margin: 0; background: var(--surface-000); border-bottom: 1px solid var(--line); }
+.roof-art { position: relative; margin: 0; background: var(--surface-200); }
 .roof-art__svg { display: block; width: 100%; height: auto; }
 .roof-art .r-ground { stroke: var(--line-strong); stroke-width: 1.5; stroke-linecap: round; }
-.roof-art .r-wall { fill: var(--surface-300); stroke: var(--line-strong); stroke-width: 1.5; stroke-linejoin: round; }
-.roof-art .r-trim { fill: var(--surface-000); }
-.roof-art .r-roof { fill: color-mix(in srgb, var(--lichen) 22%, var(--surface-200)); stroke: var(--lichen); stroke-width: 2.5; stroke-linejoin: round; }
-.roof-art .r-course { fill: none; stroke: color-mix(in srgb, var(--lichen) 55%, var(--surface-200)); stroke-width: 1; stroke-linecap: round; }
-.roof-art .r-dormer { fill: var(--surface-300); stroke: var(--lichen); stroke-width: 1.5; stroke-linejoin: round; }
+.roof-art .r-wall { fill: var(--surface-000); stroke: var(--line-strong); stroke-width: 1.5; stroke-linejoin: round; }
+.roof-art .r-trim { fill: var(--surface-100); }
+.roof-art .r-roof { fill: color-mix(in srgb, var(--ink) 78%, var(--surface-200)); stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.roof-art .r-course { fill: none; stroke: color-mix(in srgb, var(--ink) 45%, var(--surface-200)); stroke-width: 1; stroke-linecap: round; }
+.roof-art .r-dormer { fill: var(--surface-300); stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; }
 .roof-art .r-flow {
   fill: none; stroke: var(--status-success); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 0.07 0.09;
@@ -35,11 +35,11 @@
 .roof-art__replay {
   position: absolute; right: var(--space-3); bottom: var(--space-3);
   min-height: 36px; padding: 0 var(--space-3); cursor: pointer;
-  background: var(--pine); color: var(--on-pine); border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+  background: var(--pine); color: var(--on-pine); border: 1px solid var(--line-strong); border-radius: var(--radius-full);
   font-family: var(--font-sans); font-size: 14px; font-weight: 600;
   opacity: 0; transition: opacity 160ms ease-out, background-color 160ms ease-out;
 }
-.roof-art__replay:hover { background: var(--surface-300); }
+.roof-art__replay:hover { background: var(--accent-hover); }
 .roof-card:hover .roof-art__replay, .roof-art__replay:focus-visible { opacity: 1; }
 @media (hover: none) { .roof-art__replay { opacity: 1; } }
 
@@ -77,7 +77,5 @@
 /* ---------- Photos placeholder row ---------- */
 .roof-photos {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-6);
-  padding: var(--space-8); background: var(--surface-200); border: 1px solid var(--line); border-radius: var(--radius-lg);
 }
-.roof-photos > div { display: flex; flex-direction: column; gap: var(--space-3); max-width: 64ch; }
-@media (max-width: 640px) { .roof-photos { padding: var(--space-6) var(--space-4); } }
+.roof-photos > div { display: flex; flex-direction: column; gap: var(--space-3); max-width: 46em; }

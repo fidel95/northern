@@ -11,7 +11,7 @@
       c.style.display = match ? '' : 'none';
       if (match) shown++;
     });
-    if (countEl) countEl.textContent = 'SHOWING ' + shown + ' OF 340 · ' + label.toUpperCase();
+    if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' reviews' + (filter === 'all' ? '' : ' (' + label.toLowerCase() + ')');
   }
 
   buttons.forEach(function (btn) {

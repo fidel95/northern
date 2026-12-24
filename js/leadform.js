@@ -11,11 +11,9 @@
    The space it will occupy is reserved in CSS, and marked as loading, so it
    neither shifts the layout nor reads as broken while it is on its way.
 
-   Why the submit check below matters: Salesforce Web-to-Lead quietly throws
-   away a lead that arrives without a ticked "I'm not a robot" box, yet still
-   sends the visitor on to the thank-you page. So someone who skipped the box
-   would think they had reached us when we never got their request. We stop
-   the send in the browser instead and tell them what is missing. */
+   Why the submit check below matters: our CRM refuses a request that arrives
+   without a ticked "I'm not a robot" box. Stopping the send here, in the
+   browser, tells the person what is missing without leaving the page. */
 (function () {
   var forms = document.querySelectorAll('.lead-form');
   if (!forms.length) return;
@@ -133,26 +131,4 @@
     }, { threshold: 0.25 });
     io.observe(form);
   });
-
-  /* Keeps each form's Salesforce Web-to-Lead captcha_settings timestamp fresh
-     until its box is ticked, and clears the "please tick" message as soon as
-     it is. Only runs on pages that have a lead form (we returned early
-     above otherwise), and the guard stops it ever starting twice. */
-  if (window.__npcsTimestamp) return;
-  window.__npcsTimestamp = setInterval(function () {
-    Array.prototype.forEach.call(forms, function (form) {
-      if (answer(form)) {
-        var box = form.querySelector('.lead-form__check');
-        if (box && !box.hidden) message(form, '');
-        return;
-      }
-      var field = form.querySelector('[name="captcha_settings"]');
-      if (!field) return;
-      try {
-        var settings = JSON.parse(field.value);
-        settings.ts = JSON.stringify(new Date().getTime());
-        field.value = JSON.stringify(settings);
-      } catch (err) { /* leave a malformed value alone rather than break the page */ }
-    });
-  }, 500);
 })();

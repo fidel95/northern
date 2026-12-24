@@ -246,12 +246,12 @@ export class PhotoMode {
     const ctx = this.ctx, W = this.W, H = this.H;
     ctx.clearRect(0, 0, W, H);
     if (!this.img) {
-      ctx.fillStyle = '#232c26'; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(252,249,239,0.25)'; ctx.lineWidth = 2; ctx.setLineDash([10, 8]);
+      ctx.fillStyle = '#d9dcd5'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(19,32,26,0.35)'; ctx.lineWidth = 2; ctx.setLineDash([10, 8]);
       ctx.strokeRect(40, 40, W - 80, H - 80); ctx.setLineDash([]);
-      ctx.fillStyle = '#b3b6af'; ctx.font = "600 22px Inter, system-ui, sans-serif"; ctx.textAlign = 'center';
+      ctx.fillStyle = '#13201a'; ctx.font = "600 22px 'Host Grotesk', Arial, sans-serif"; ctx.textAlign = 'center';
       ctx.fillText('Choose a photo of your home to begin', W / 2, H / 2 - 8);
-      ctx.font = "400 15px Inter, system-ui, sans-serif";
+      ctx.font = "400 15px 'Host Grotesk', Arial, sans-serif";
       ctx.fillText('A straight-on view of one side works best', W / 2, H / 2 + 20);
       ctx.textAlign = 'left';
       return;

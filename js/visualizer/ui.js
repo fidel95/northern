@@ -364,6 +364,14 @@ export function createUI(root, {
   refs.modeTabs.forEach((tab) => tab.addEventListener('click', () => onMode(tab.getAttribute('data-viz3d-modetab'))));
   refs.panelClose.addEventListener('click', () => setSheet(false));
   refs.sheetTrigger.addEventListener('click', () => setSheet(true));
+  // The phone's Customize bar is fixed to the bottom of the screen, so it only
+  // shows while the house it changes is on screen. It slides away rather than
+  // being removed, so the keyboard can still reach it.
+  if ('IntersectionObserver' in window && refs.canvasWrap) {
+    new IntersectionObserver(([entry]) => {
+      refs.sheetTrigger.classList.toggle('is-away', !entry.isIntersecting);
+    }, { rootMargin: '0px 0px -160px 0px', threshold: 0.35 }).observe(refs.canvasWrap);
+  }
   root.querySelectorAll('[data-viz3d-move]').forEach((b) => b.addEventListener('click', () => onMove(b.getAttribute('data-viz3d-move'))));
   refs.resetConfigBtn.addEventListener('click', () => onResetConfig());
   refs.resetViewBtn.addEventListener('click', () => onResetView());
