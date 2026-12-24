@@ -18,7 +18,7 @@
 # script, so they are not covered by script-src and need nothing here.
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-vE4UIOkYjJVZ36bQdJugnpPUrdtYDoQvnr2uEFiWEYk=' https://www.google.com https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com; img-src 'self' data: blob: https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://static.cloudflareinsights.com https://cloudflareinsights.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src https://www.google.com; form-action 'self' https://crm.npconstructionservices.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-vE4UIOkYjJVZ36bQdJugnpPUrdtYDoQvnr2uEFiWEYk=' https://www.google.com https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com; img-src 'self' data: blob: https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.google.com https://static.cloudflareinsights.com https://cloudflareinsights.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src https://www.google.com; form-action 'self' https://crm.npconstructionservices.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
