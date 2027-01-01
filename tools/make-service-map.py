@@ -25,7 +25,7 @@ invites a homeowner in Carmel or New Albany to measure the distance to it.
 
   the silhouette  every county in Indiana — we will quote anywhere in it
   the focus band  central and southern Indiana, plus Louisville
-  the five        the counties we are a registered contractor in
+  registrations   counties in LICENSED, drawn brightest (none listed today)
 
 The state border is then drawn a second time, over the focus band, with a
 <use>. The band crosses the Ohio into Jefferson County, Kentucky, and without
@@ -63,9 +63,9 @@ SOURCE = "https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.
 
 INDIANA, KENTUCKY = "18", "21"
 
-# Registered contractor here, per about/index.html. Drawn county by county,
-# because that page names them one by one and this should agree with it.
-LICENSED = ["Marion", "Hamilton", "Boone", "Hendricks", "Johnson"]
+# Counties where the company really holds a contractor registration. Leave this
+# empty until each one is confirmed: a shaded county is a public claim.
+LICENSED = []
 
 # Northern Indiana — the part outside the focus band. Everything not listed
 # here is in it, so this list is what defines "central and southern Indiana"
@@ -196,16 +196,19 @@ def main():
         f'    <path class="service-map__county" d="{path(by_name[n])}">'
         f'<title>{n} County</title></path>' for n in LICENSED)
 
+    # Only mention, and only draw, a registration layer when there is one.
+    brightest = (f" Filled brightest are the counties the company is a registered "
+                 f"contractor in: {', '.join(LICENSED)}.") if LICENSED else ""
+    shades = "three" if LICENSED else "two"
+    layer = f'\n  <g class="service-map__counties">\n{counties}\n  </g>' if LICENSED else ""
+
     print(f'''<svg class="service-map__svg" viewBox="0 0 {box_w} {box_h}" role="img" aria-labelledby="service-map-title service-map-desc">
   <title id="service-map-title">Where Northern Pines works</title>
-  <desc id="service-map-desc">A map of Indiana in three shades. The whole state is outlined, because the company quotes anywhere in it. Central and southern Indiana are filled, along with Jefferson County in Kentucky, which is Louisville — that is where the work is concentrated. Filled brightest are the five counties the company is a registered contractor in: {", ".join(LICENSED)}. All of this is written out in the list that accompanies the map.</desc>
+  <desc id="service-map-desc">A map of Indiana in {shades} shades. The whole state is outlined, because the company quotes anywhere in it. Central and southern Indiana are filled, along with Jefferson County in Kentucky, which is Louisville — that is where the work is concentrated.{brightest} All of this is written out in the list that accompanies the map.</desc>
   <defs><path id="service-map-indiana" d="{path(state)}"/></defs>
   <use href="#service-map-indiana" class="service-map__outline"/>
   <path class="service-map__focus" d="{path(focus)}"><title>Central and southern Indiana, and the Louisville area</title></path>
-  <use href="#service-map-indiana" class="service-map__border"/>
-  <g class="service-map__counties">
-{counties}
-  </g>
+  <use href="#service-map-indiana" class="service-map__border"/>{layer}
 </svg>''')
 
 
