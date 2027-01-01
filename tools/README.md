@@ -50,8 +50,9 @@ inlined rather than loaded with `<img>`, since an `<img>`-loaded SVG is a
 closed document that inherits nothing from the page.
 
 Edit the county lists at the top of the script to change what is shaded. The
-two tiers are deliberately not the same list: `LICENSED` matches the counties
-`about/index.html` claims registration in, `OUTLYING` matches the cities under
+two tiers are deliberately not the same list: `LICENSED` holds only counties
+with a confirmed registration (empty today; restore the CSS and legend entry
+before adding one), `OUTLYING` matches the cities under
 "And the rest of it." on `service-area/index.html`. If either page changes,
 change this too — nothing checks that they agree.
 
